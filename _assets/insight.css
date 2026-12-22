@@ -239,11 +239,13 @@ article { min-width: 0; }
 
 /* ── Doc header ─────────────────────────────────── */
 .doc-header {
+  border-top: 3px solid var(--accent);
+  padding-top: clamp(1rem, 2.4vw, 2rem);
   margin-bottom: 2.5rem;
   padding-bottom: 1.5rem;
   border-bottom: 1px solid var(--border);
 }
-.doc-header h1 { font-weight: 900; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.02em; line-height: 1.08; }
+.doc-header h1 { font-weight: 900; font-size: clamp(2rem, 5vw, 3.65rem); letter-spacing: -.035em; line-height: 1.16; text-wrap: balance; overflow-wrap: anywhere; }
 .doc-header h1 .en { font-style: italic; font-weight: 500; color: var(--accent); }
 .doc-meta {
   display: flex; flex-wrap: wrap; gap: .7rem .9rem;
@@ -550,11 +552,10 @@ blockquote p { margin: .3em 0; }
 /* ── Hero stats（文章顶部数据条）────────────────── */
 .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin: 1.6em 0 .4em; }
 .hero-stat {
-  border: 1px solid var(--border); border-radius: 10px; padding: .85rem .9rem;
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
-  backdrop-filter: blur(4px);
+  border: 0; border-top: 1px solid var(--accent); padding: .8rem .15rem .55rem;
+  min-width: 0; overflow-wrap: anywhere;
 }
-.hero-stat .num { font-family: var(--display); font-weight: 700; font-size: 1.7rem; line-height: 1; color: var(--accent); letter-spacing: -.02em; }
+.hero-stat .num { font-family: var(--display); font-weight: 700; font-size: clamp(1.7rem,3vw,2.55rem); font-variant-numeric:tabular-nums; line-height: 1.06; color: var(--accent); letter-spacing: -.035em; }
 .hero-stat .num small { font-size: .8rem; font-weight: 500; color: var(--text-muted); margin-left: .15em; }
 .hero-stat .lab { font-size: .76rem; color: var(--text-muted); margin-top: .35em; line-height: 1.35; }
 @media (max-width: 640px) { .hero-stats { grid-template-columns: repeat(2, 1fr); } }

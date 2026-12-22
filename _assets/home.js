@@ -25,16 +25,57 @@
   q.oninput=update;aud.onchange=update;period.onchange=update;$('more').onclick=()=>{limit+=12;render()};
   $('clear').onclick=()=>{group='all';aud.value=period.value=q.value='';update();q.focus()};
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
+  function mountAlbum(pages){
+    if(!pages.length)return;
+    const spread=$('spread'), album=spread.closest('.album');
+    let page=0, overlay=null, start=null;
+    const num=n=>String(n).padStart(2,'0');
+    function draw(){
+      const d=pages[page];
+      $('folio').textContent=num(page+1);
+      $('cover-label').textContent=page?'近期收录':'最新收录';
+      $('cover-title').textContent=d.title;
+      $('cover-date').textContent=d.date;
+      $('cover-meta').textContent=[labels[d.g],...(d.tags||[])].join(' · ');
+      $('cover-link').href=d.path;
+      $('cover-link').textContent='阅读文章 ↗';
+      $('page-count').textContent=`${num(page+1)} / ${num(pages.length)}`;
+      $('previous').disabled=!page;
+      $('next').disabled=page===pages.length-1;
+    }
+    function turn(step){
+      if(page+step<0||page+step>=pages.length)return;
+      overlay?.remove();
+      const wide=matchMedia('(min-width:681px)').matches;
+      const left=wide&&step<0;
+      const clone=selector=>{
+        const el=spread.querySelector(selector).cloneNode(true);
+        el.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+        return el;
+      };
+      const old=clone(left?'.jacket':'.leaf');
+      const focused=document.activeElement;
+      page+=step;draw();
+      if(focused.disabled)(step>0?$('previous'):$('next')).focus({preventScroll:true});
+      if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+      const sheet=document.createElement('div');
+      sheet.className=`sheet ${left?'from-left':'from-right'}${!wide&&step<0?' returning':''}`;
+      sheet.setAttribute('aria-hidden','true');sheet.inert=true;
+      old.classList.add('face');sheet.append(old);
+      if(wide){const back=clone(left?'.leaf':'.jacket');back.classList.add('face','verso');sheet.append(back)}
+      spread.append(sheet);overlay=sheet;
+      sheet.addEventListener('animationend',()=>sheet.remove(),{once:true});
+    }
+    draw();$('pager').hidden=pages.length<2;
+    $('previous').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+    album.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}};
+    spread.onpointerdown=e=>{start=e.isPrimary&&e.pointerType!=='mouse'&&!e.target.closest('a')?[e.clientX,e.clientY]:null};
+    spread.onpointercancel=()=>{start=null};
+    spread.onpointerup=e=>{if(!start||!e.isPrimary)return;const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))turn(dx<0?1:-1)};
+  }
   function load(m){
     docs=Object.entries({insights:'insights',frontier_deep:'frontier',frontier_digest:'frontier',readings:'readings',oss:'oss',legacy:'legacy'}).flatMap(([key,g])=>(m[key]||[]).map(d=>({...d,g,period:d.date?.slice(0,7),search:[d.title,d.path,labels[g],d.category,d.audience,audience[d.audience],d.status,d.extra?.vendor,...(d.tags||[])].join(' ').toLowerCase()}))).sort((a,b)=>dateKey(b.date).localeCompare(dateKey(a.date)));
-    const latest=docs[0];
-    if(latest){
-      $('cover-title').textContent=latest.title;
-      $('cover-date').textContent=latest.date;
-      $('cover-meta').textContent=[labels[latest.g],...(latest.tags||[])].join(' · ');
-      $('cover-link').href=latest.path;
-      $('cover-link').textContent='阅读最新文章 ↗';
-    }
+    mountAlbum(docs.slice(0,6));
     for(const el of document.querySelectorAll('[data-count]'))el.textContent=docs.filter(d=>d.g===el.dataset.count).length;
     for(const p of [...new Set(docs.map(d=>d.period).filter(Boolean))])period.add(new Option(p,p));
     render();
