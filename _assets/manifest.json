@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T07:40:04.202176+00:00",
+  "generated_at": "2026-12-22T10:39:32.944544+00:00",
   "insights": [
     {
       "path": "insights/cross/2026-11_organize-agents-around-completion.html",
@@ -948,6 +948,23 @@
   ],
   "legacy": [],
   "readings": [
+    {
+      "path": "readings/2026-12_unhobbling-agent-harnesses.html",
+      "title": "模型升级后，哪些 Agent 规则该退休？",
+      "date": "2026-12-22",
+      "audience": "cross",
+      "status": "可对外",
+      "tags": [
+        "Anthropic",
+        "Agent",
+        "工程实践"
+      ],
+      "category": "readings",
+      "extra": {
+        "timing": "进行中",
+        "confidence": "中"
+      }
+    },
     {
       "path": "readings/2026-11_ai-value-operating-model.html",
       "title": "AWS Reimagine · 从 AI 采用到业务价值",
