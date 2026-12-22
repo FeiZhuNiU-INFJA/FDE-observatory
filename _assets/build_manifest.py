@@ -445,6 +445,13 @@ def main() -> int:
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(payload, encoding="utf-8")
+        if out.resolve() == ROOT / "_assets" / "manifest.json":
+            # Browsers block file:// fetch; a sibling classic script can be loaded locally.
+            offline = {k: v for k, v in data.items() if isinstance(v, list)}
+            out.with_name("home-index.js").write_text(
+                "window.FDE_HOME_INDEX=" + json.dumps(offline, ensure_ascii=False, separators=(",", ":")) + ";\n",
+                encoding="utf-8",
+            )
         total = sum(len(data[k]) for k in data if isinstance(data[k], list))
         print(f"✓ Manifest written to {out.relative_to(ROOT)} ({total} docs)")
     return 0
