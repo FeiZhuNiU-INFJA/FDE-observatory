@@ -30,6 +30,7 @@
 
 ## 发布机制（要点）
 
+- 首页首屏始终展示全站文库按收录日期排序的第一篇；标题、日期、板块和入口共用同一条索引记录，不手动指定精选。
 - **预览必须用 `python3 serve.py`**（UTF-8 + `/_manifest.json` 动态端点；**不要**用 `python3 -m http.server`）。
 - **新增/改 HTML 后跑 `python3 _assets/build_manifest.py`** 重建静态快照（`file://` 访问需要）。
 

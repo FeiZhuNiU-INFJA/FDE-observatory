@@ -11,27 +11,11 @@
 <header class="mast wrap"><a class="wordmark" href="./" aria-label="FDE 前沿观测站首页"><i aria-hidden="true">⌖</i> FDE<span>/</span>OBS</a><span class="mast-name">前沿观测站</span>
 <nav aria-label="顶部导航"><a href="#dispatches">文库 ↓</a><a class="repo" href="https://github.com/FeiZhuNiU-INFJA/FDE-observatory">GitHub ↗</a><button id="theme" aria-label="切换明暗主题">◐</button></nav></header>
 <main class="wrap">
-<section class="cover" aria-labelledby="cover-title">
-<div class="feature"><div class="eyebrow"><b></b> 本期交互精选 <span>/ FIELD NOTE 01</span></div>
-<h1 id="cover-title">产品做快了，<br>组织跟上了吗<span>？</span></h1>
-<p>从 Revolut 的十人团队出发，看 AI 省下的时间，最后留在了哪一步。</p>
-<a class="primary" href="readings/2026-11_product-bets-distribution-ai-organization.html"><span aria-hidden="true">▷</span> 进入有声交互 <span aria-hidden="true">↗</span></a>
-<div class="feature-meta">Revolut 访谈解读 <i></i> 五幕连播 <i></i> 约 2 分钟</div></div>
-<figure class="instrument"><figcaption><strong>交付计时器</strong><span>FIG. 01 / 单位：分钟</span></figcaption>
-<svg id="clock" viewBox="0 0 480 238" role="img" aria-label="交付时间：整理 10 分钟，加等待与复核 90 分钟，总计 100 分钟">
-<defs><pattern id="ruling" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#7e9b9e" opacity=".38"/></pattern></defs>
-<rect width="480" height="238" fill="url(#ruling)"/>
-<g transform="translate(159 120) rotate(-90)" fill="none">
-<circle r="99" stroke="#668389" stroke-width="4" stroke-dasharray="1.6 8.768"/>
-<circle r="84" stroke="#5d7880" stroke-width="18"/>
-<circle r="84" pathLength="150" stroke="#a8c2bd" stroke-width="18" stroke-dasharray="90 60"/>
-<circle id="arc" r="84" pathLength="150" stroke="#ff9861" stroke-width="18" stroke-dasharray="10 140" stroke-dashoffset="-90"/>
-<circle r="65" stroke="#749295" stroke-width="1" stroke-dasharray="1 4"/>
-</g><g text-anchor="middle"><text id="total" x="159" y="132" class="dial-value">100</text><text x="159" y="153" class="dial-label">总用时 / min</text></g>
-<g transform="translate(288 54)"><rect width="11" height="11" fill="#ff9861"/><text x="20" y="11">整理清单</text><text id="work-num" x="0" y="49" class="dial-stat">10 min</text>
-<path d="M0 68H139" stroke="#668389"/><rect y="86" width="11" height="11" fill="#a8c2bd"/><text x="20" y="97">等待与复核</text><text x="0" y="136" class="dial-stat">90 min</text></g></svg>
-<div class="tuning"><label for="work">试着缩短整理时间</label><input id="work" type="range" min="0" max="60" value="10" aria-valuetext="10 分钟"><output id="saving" for="work">省 50 分钟</output></div>
-<small>假设试算 · 原用时 150 分钟，非 Revolut 经营数据</small></figure>
+<section class="cover latest" aria-labelledby="cover-title">
+<div class="feature"><div class="eyebrow"><b></b> 最新收录 <span id="cover-date"></span></div>
+<h1 id="cover-title">前沿观测站</h1>
+<p id="cover-meta"></p>
+<a class="primary" id="cover-link" href="#dispatches">浏览文库 ↓</a></div>
 </section>
 <section id="catalogs" class="channels" aria-label="四个内容板块">
 <a href="insights/index.html"><small>01 / INSIGHTS</small><strong>前沿洞察 <i>↗</i></strong><span>我们的判断 · <b data-count="insights">—</b> 篇</span></a>

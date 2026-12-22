@@ -4,7 +4,6 @@
   const audience={cross:'跨市场',tob:'ToB',toc:'ToC'};
   let docs=[],group='all',limit=8;
   $('theme').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('site-theme',next)}catch{}};
-  $('work').oninput=e=>{const n=Number(e.target.value);e.target.setAttribute('aria-valuetext',`${n} 分钟`);$('total').textContent=n+90;$('work-num').textContent=`${n} min`;$('saving').value=`省 ${60-n} 分钟`;$('arc').setAttribute('stroke-dasharray',`${n} ${150-n}`);$('clock').setAttribute('aria-label',`整理 ${n} 分钟，加等待与复核 90 分钟，共 ${90+n} 分钟`);};
   function span(cls,t){const s=document.createElement('span');s.className=cls;s.textContent=t;return s}
   function dateKey(s){return (s||'').replace(/-Q([1-4])$/,(_,n)=>'-'+String((n-1)*3+1).padStart(2,'0'))}
   function render(){
@@ -28,6 +27,14 @@
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
   function load(m){
     docs=Object.entries({insights:'insights',frontier_deep:'frontier',frontier_digest:'frontier',readings:'readings',oss:'oss',legacy:'legacy'}).flatMap(([key,g])=>(m[key]||[]).map(d=>({...d,g,period:d.date?.slice(0,7),search:[d.title,d.path,labels[g],d.category,d.audience,audience[d.audience],d.status,d.extra?.vendor,...(d.tags||[])].join(' ').toLowerCase()}))).sort((a,b)=>dateKey(b.date).localeCompare(dateKey(a.date)));
+    const latest=docs[0];
+    if(latest){
+      $('cover-title').textContent=latest.title;
+      $('cover-date').textContent=latest.date;
+      $('cover-meta').textContent=[labels[latest.g],...(latest.tags||[])].join(' · ');
+      $('cover-link').href=latest.path;
+      $('cover-link').textContent='阅读最新文章 ↗';
+    }
     for(const el of document.querySelectorAll('[data-count]'))el.textContent=docs.filter(d=>d.g===el.dataset.count).length;
     for(const p of [...new Set(docs.map(d=>d.period).filter(Boolean))])period.add(new Option(p,p));
     render();
