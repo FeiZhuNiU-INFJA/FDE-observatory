@@ -1,0 +1,3 @@
+[submodule "ARK_DOCS"]
+	path = ARK_DOCS
+	url = git@github.com:FeiZhuNiU-INFJA/ARK_DOCS.git

@@ -6,6 +6,8 @@
 
 ## 视觉标准（最重要）—— 动手前必读
 
+新文章统一按[视觉标准 §0](_assets/DESIGN_STANDARD.md)制作：纯交互场景、中文旁白一键连播、自动过幕不停。旧图文模板仅用于维护已有图文页。
+
 **任何 insight / opensource HTML（或 `_assets/insight.css`）的创建、改写、重构，先读 [`_assets/DESIGN_STANDARD.md`](_assets/DESIGN_STANDARD.md) 并遵循。** 那是视觉标准的单一可信源；本文件只放不变的几条铁律。
 
 不可违反：
@@ -42,7 +44,7 @@
 | 写新文章（任何源类型） | `skill/insight-write/SKILL.md` |
 | 视频字幕提取（前置工具） | `skill/video-digest/SKILL.md` |
 | 设计系统源码 | `_assets/insight.css` · `_assets/insight.js` |
-| 建页模板 | `_assets/_template_insight.html` |
+| 新文章建页参考 | [已验收的有声交互页](readings/2026-11_product-bets-distribution-ai-organization.html) |
 
 ## 其他
 
