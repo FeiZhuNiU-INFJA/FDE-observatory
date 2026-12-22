@@ -417,7 +417,7 @@
     font-weight: bold;
   }
 </style>
-<link rel="stylesheet" href="../../_assets/spoken-shell.css"><script id="spoken-edition" type="application/json">{"title":"活地图落地指南","date":"2026-06-15","category":"insight","tags":["落地指南","基础设施"],"file":"2faa925712282fcc.mp3","voice":"multi_female_xiaohe_v3_uranus_bigtts","provider":"豆包 TTS 3.0","sha256":"d26303115836cb1b32b3276ba08f903f89ee5bdd31e8230c8c9bc77d7a8ba596","scenes":[{"kind":"map","left":"散落资料","right":"当前切片","lines":["大量历史文档并不能直接回答现在是谁负责。","先围绕一个具体问题拼出当前状态。"],"at":[0,4.01]},{"kind":"ledger","left":"一个答案","right":"来源与时间","lines":["同一客户的负责人可能已经更换。","把来源和更新时间跟在答案旁边，过期记录才容易识别。"],"at":[7.141,9.621]},{"kind":"cycle","left":"现场纠错","right":"地图更新","lines":["现场同事发现负责人写错时，需要有地方改。","纠正回到地图，下一次查询才不会重复犯错。"],"at":[14.741,18.322]}]}</script><script defer src="../../_assets/spoken.js"></script></head>
+<link rel="stylesheet" href="../../_assets/spoken-shell.css"><script id="spoken-edition" type="application/json">{"title":"活地图落地指南","date":"2026-06-15","category":"insight","tags":["落地指南","基础设施"],"file":"456eb97863a1d758.mp3","voice":"multi_female_xiaohe_v3_uranus_bigtts","provider":"豆包 TTS 3.0","sha256":"91a021ba18d89793e8c1606fe4228a380b7f5d10a14d3035044dcf34c46b9ebd","scenes":[{"title":"把会话状态与活地图并排","beats":[{"ref":"t0.1.1","kind":"table","index":0,"hit":1,"col":1,"label":"单次对话/工作流","match":["","LangGraph State","活地图"],"chapter":"2.2 具体例子：制造业活地图","line":"工作流状态回答的是这一次对话推进到哪一步。","at":0},{"ref":"t0.1.2","kind":"table","index":0,"hit":1,"col":2,"label":"跨对话、跨用户、全局","match":["","LangGraph State","活地图"],"chapter":"2.2 具体例子：制造业活地图","line":"活地图跨任务保留业务对象及其关系，看的范围不同。","at":3.89}],"stage":["compare","单次会话:message","跨任务地图:map"]},{"title":"谁能接着用这张图","beats":[{"ref":"t0.2.2","kind":"table","index":0,"hit":2,"col":2,"label":"持久化存储","match":["","LangGraph State","活地图"],"chapter":"2.2 具体例子：制造业活地图","line":"地图要持久保存，否则下一次任务又得重建。","at":8.69},{"ref":"t0.3.2","kind":"table","index":0,"hit":3,"col":2,"label":"所有 AI 查询共享","match":["","LangGraph State","活地图"],"chapter":"2.2 具体例子：制造业活地图","line":"团队共享同一份地图，更新责任和信息来源才值得专门设计。","at":12.73}],"stage":["build","持久记录:db","团队复用:people"]}],"version":2}</script><script defer src="../../_assets/source-stage.js"></script><script defer src="../../_assets/source-film.js"></script></head>
 <body>
 
 <div class="topbar">
@@ -758,6 +758,10 @@ flowchart TB
 
   // Mermaid init
   function initMermaid(theme) {
+    if (!window.mermaid) {
+      document.querySelectorAll('.mermaid').forEach(el => { el.style.whiteSpace = 'pre-wrap'; });
+      return;
+    }
     const dark = theme === 'dark';
     mermaid.initialize({
       startOnLoad: false,
