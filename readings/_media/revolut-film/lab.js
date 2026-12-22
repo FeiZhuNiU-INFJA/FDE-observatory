@@ -108,8 +108,30 @@
     const t=time-starts[i],split=chapters[page][5];$('progress').style.width=`${100*time/audio.duration}%`;
     const cue=([[0,4.5,split+4],[0,split,split+5,split+9],[0,5,split],[0,3,6,split+5],[0,split]][page]).filter(n=>t>=n).length-1;
     if(cue===lastCue)return;lastCue=cue;
-    if(page===1)states[1]=[50,50,10,90][cue];else if(page===4){work=cue===0?60:10;wait=90;}else states[page]=cue;
+    if(page===1||page===4)return; // Their rank and duration follow the continuous audio-driven interpolation below.
+    states[page]=cue;
     draw();
   };
+  // The narrated tour animates the actual plotted quantities; exploration still uses exact final states.
+  const less=matchMedia('(prefers-reduced-motion:reduce)');let anim=0;
+  function animate(){
+    if(audio.paused||audio.ended)return;
+    const t=audio.currentTime-starts[page],split=chapters[page][5];
+    if(page===4){
+      const f=less.matches?Number(t>=split):Math.max(0,Math.min(1,(t-split)/1.25));
+      const v=Math.round(60-50*f);if(work!==v){work=v;wait=90;draw();}
+    }else if(page===1){
+      // Slide the selected product between the illustrative percentile groups.
+      const marks=[0,split+5,split+9],positions=[50,10,90];let i=marks.findLastIndex(v=>t>=v);if(i<0)i=0;
+      const f=less.matches?1:Math.max(0,Math.min(1,(t-marks[i])/.9));
+      const v=Math.round(positions[Math.max(0,i-1)]+(positions[i]-positions[Math.max(0,i-1)])*f);
+      if(states[1]!==v){states[1]=v;draw();}
+    }else if(page===0&&!less.matches&&t>=4.5&&t<split+4){
+      $('viz').querySelectorAll('g.ghost').forEach((g,i)=>g.setAttribute('opacity',1-.72*Math.max(0,Math.min(1,(t-4.5-i*.09)/.5))));
+    }
+    anim=requestAnimationFrame(animate);
+  }
+  audio.addEventListener('playing',()=>{cancelAnimationFrame(anim);animate()});
+  audio.addEventListener('pause',()=>cancelAnimationFrame(anim));
   change(0);
 })();

@@ -89,7 +89,7 @@
     .insight-card:hover { transform: none; }
   }
 </style>
-</head>
+<link rel="stylesheet" href="../_assets/spoken-shell.css"><script id="spoken-edition" type="application/json">{"title":"ark-agent-feishu-bot · Managed Agents 的最小参考实现","date":"2026-07-29","category":"oss","tags":["架构拆解","Managed Agents","飞书 Bot","Session 复用","OAuth Device Flow"],"file":"bffa2fc53bd56403.mp3","voice":"multi_female_xiaohe_v3_uranus_bigtts","provider":"豆包 TTS 3.0","sha256":"707b1fe43a7ff9e953f38e56176a6afdd08bdd20b04d33a7f63253e64e8461ea","scenes":[{"kind":"split","left":"群聊消息","right":"后台会话","lines":["聊天界面只看到一条新消息。","适配层要先找到对应的后台会话，再决定复用还是新建。"],"at":[0,2.73]},{"kind":"cycle","left":"任务事件","right":"群内进度","lines":["后台任务可以持续产生事件。","机器人消费这些事件，把真正有用的进展带回原话题。"],"at":[7.682,10.162]},{"kind":"gate","left":"机器人身份","right":"用户身份","lines":["能用机器人发消息，不意味着能替用户读取私人资料。","每个动作都要选择与授权相符的身份。"],"at":[14.762,19.402]}]}</script><script defer src="../_assets/spoken.js"></script></head>
 <body>
 
 <div class="topbar">

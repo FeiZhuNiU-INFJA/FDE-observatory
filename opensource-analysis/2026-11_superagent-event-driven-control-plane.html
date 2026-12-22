@@ -67,7 +67,7 @@
   @media(max-width:560px) { .sa-figure { padding:.9em; } .sa-measure { grid-template-columns:1fr; } .sa-measure-cell { display:flex; gap:1em; align-items:center; } .sa-measure-num { min-width:100px; } .sa-measure-label { margin:0; } }
   @media(prefers-reduced-motion:reduce) { .sa-controls button { transition:none; } .sa-controls button:hover { transform:none; } .sa-figure.reveal { opacity:1!important; transform:none!important; transition:none!important; } }
 </style>
-</head>
+<link rel="stylesheet" href="../_assets/spoken-shell.css"><script id="spoken-edition" type="application/json">{"title":"DeepSeek Super Agent ·把多任务协同搬进控制面","date":"2026-11-02","category":"oss","tags":["DeepSeek","Agent 架构","事件驱动","授权"],"file":"19c5c44a7f2d0400.mp3","voice":"multi_female_xiaohe_v3_uranus_bigtts","provider":"豆包 TTS 3.0","sha256":"ad97ab6cf4cbfa8ad030e108bba5d4182507364ab5d186ba50151472204b2920","scenes":[{"kind":"ledger","left":"零散消息","right":"有状态任务","lines":["人在多个对话间转述任务，很容易忘掉哪个结果属于哪次委托。","这个原型把任务和事件放进统一控制面。"],"at":[0,5.45]},{"kind":"fork","left":"进入路由","right":"隔离执行","lines":["路由层先判断事件该交给谁。","执行者在自己的工作环境推进任务，再把结果送回。"],"at":[9.29,12.09]},{"kind":"gate","left":"进度记录","right":"完成证据","lines":["能收到进度不代表任务已经交付。","读这个原型时，要区分已展示的协同机制与规模化后的可靠性。"],"at":[16.61,19.73]}]}</script><script defer src="../_assets/spoken.js"></script></head>
 <body>
 <div class="topbar"><div class="topbar-inner">
   <div class="brand"><span class="brand-home"><a href="../index.html">← 首页</a></span>DeepSeek Super Agent<span class="brand-sub">开源拆解 · 2026-11</span></div>

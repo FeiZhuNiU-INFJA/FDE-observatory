@@ -444,7 +444,7 @@
       body::before,body::after { display:none; }
     }
   </style>
-</head>
+<link rel="stylesheet" href="../_assets/spoken-shell.css"><script id="spoken-edition" type="application/json">{"title":"多智能体算力调度独立调研系列","date":"2026-06","category":"readings","tags":["算力调度","独立调研"],"file":"a308ae7a673b1a1a.mp3","voice":"multi_female_xiaohe_v3_uranus_bigtts","provider":"豆包 TTS 3.0","sha256":"cb74e2a183f4607f46f73c37e24273b8908a299858b59111ff1fc9455d55b308","scenes":[{"kind":"split","left":"单个请求","right":"一组任务","lines":["多智能体调度不只关心一条请求有多快。","还要看任务之间能否并行、共享什么、谁必须等待。"],"at":[0,3.45]},{"kind":"fork","left":"直接并发","right":"依赖排序","lines":["互不依赖的任务可以并行。","后续任务依赖前一份结果时，盲目扩并发只会制造等待和返工。"],"at":[8.062,10.172]},{"kind":"balance","left":"吞吐增长","right":"资源预算","lines":["看总吞吐时，也要记录单个任务的完成时间和资源成本。","不同层次的调度问题不要混成一个分数。"],"at":[15.812,20.672]}]}</script><script defer src="../_assets/spoken.js"></script></head>
 <body>
   <button class="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
   <div class="layout">

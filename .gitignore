@@ -14,6 +14,11 @@ temp/
 .env
 .env.*
 media/
+!/_assets/media/
+/_assets/media/*
+!/_assets/media/spoken/
+/_assets/media/spoken/*
+!/_assets/media/spoken/*.mp3
 docs/
 *.m4a
 *.m4s

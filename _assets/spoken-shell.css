@@ -1,0 +1,5 @@
+/* Only these rules may enter the original document. Player styles live in a shadow root. */
+html.spoken-mode body>:not(#spoken-reader){display:none!important}
+html.spoken-mode,html.spoken-mode body{overflow:auto!important;height:auto!important;margin:0!important;padding:0!important}
+html.spoken-mode body::before,html.spoken-mode body::after{display:none!important}
+.spoken-back{position:fixed;bottom:1rem;right:1rem;z-index:999;background:#303d42;color:white!important;border-radius:4px;padding:.6em 1em;text-decoration:none;font:600 14px sans-serif}
