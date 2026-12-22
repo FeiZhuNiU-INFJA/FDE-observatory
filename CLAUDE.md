@@ -11,6 +11,7 @@
 **任何 insight / opensource HTML（或 `_assets/insight.css`）的创建、改写、重构，先读 [`_assets/DESIGN_STANDARD.md`](_assets/DESIGN_STANDARD.md) 并遵循。** 那是视觉标准的单一可信源；本文件只放不变的几条铁律。
 
 不可违反：
+- **所有合成语音必须使用豆包 TTS**，按[本地豆包配音指南](ARK_DOCS/doubao-tts/skill.md)生成，包括试听、正式旁白和返修。接口不可用时说明原因，不得回退到系统、浏览器或其他 TTS。
 - **杂志级视觉，不是文字堆。** 每篇长洞察 ≥3 个 bespoke（专属）视觉块，用内联 SVG 把概念画出来。参考实现：`readings/2026-06_loop-engineering-coding-agent.html`、`readings/2026-06_claude-code-artifacts.html`。**外部图片**（论文图 / 演讲截帧 / 产品截图）在保真价值大于统一价值时可用，走 `.ext-fig` 组件、**不抵扣 ≥3 SVG 名额**，规则见 [`_assets/DESIGN_STANDARD.md`](_assets/DESIGN_STANDARD.md) §4.5。
 - **CSS 分层。** `_assets/insight.css` = 全站单一外观入口（只在换全站外观时改）；单页差异（强调色、专属组件）一律写在本页 `<head>` 的 `<style>` 里。**绝不为一篇页面去改 insight.css。**
 - **每页选一个与众不同的 accent**（写在本页 `:root`，含暗色变体），**避开语义色**（`--warn`/`--con`/`--pro`/`--info`）。
