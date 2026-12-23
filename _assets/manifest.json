@@ -1,6 +1,23 @@
 {
-  "generated_at": "2026-12-22T13:51:27.122640+00:00",
+  "generated_at": "2026-12-23T03:59:39.434630+00:00",
   "insights": [
+    {
+      "path": "insights/cross/2026-12_gpt-ada-engineering.html",
+      "title": "GPT-Ada：给模型一张可以判错的试卷",
+      "date": "2026-12-23",
+      "audience": "cross",
+      "status": "可对外",
+      "tags": [
+        "OpenAI",
+        "GPT-Ada",
+        "Agent 工程"
+      ],
+      "category": "insight",
+      "extra": {
+        "timing": "进行中",
+        "confidence": "中"
+      }
+    },
     {
       "path": "insights/cross/2026-11_organize-agents-around-completion.html",
       "title": "Fable 5.2 · 把 Agent 围绕「完成」组织起来",
