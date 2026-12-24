@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T09:26:03.105645+00:00",
+  "generated_at": "2026-12-24T11:00:21.203897+00:00",
   "insights": [
     {
       "path": "insights/cross/2026-12_gpt-ada-engineering.html",
@@ -809,6 +809,24 @@
     }
   ],
   "oss": [
+    {
+      "path": "opensource-analysis/2026-12_sculta-verifiable-geometry.html",
+      "title": "已经有 Blender，什么时候还值得用 Sculta？",
+      "date": "2026-12-24",
+      "audience": "cross",
+      "status": "已验证",
+      "tags": [
+        "Sculta",
+        "Blender",
+        "3D 建模",
+        "Agent 工具"
+      ],
+      "category": "oss",
+      "extra": {
+        "timing": "已发生",
+        "confidence": "高"
+      }
+    },
     {
       "path": "opensource-analysis/2026-11_superagent-event-driven-control-plane.html",
       "title": "DeepSeek Super Agent ·把多任务协同搬进控制面",
