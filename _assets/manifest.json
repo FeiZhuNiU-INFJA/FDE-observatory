@@ -1,6 +1,23 @@
 {
-  "generated_at": "2026-12-24T11:00:21.203897+00:00",
+  "generated_at": "2026-12-24T14:49:04.313686+00:00",
   "insights": [
+    {
+      "path": "insights/cross/2026-12_next-experiment.html",
+      "title": "下一次实验，值得花在哪里？",
+      "date": "2026-12-24",
+      "audience": "cross",
+      "status": "可对外",
+      "tags": [
+        "Anthropic",
+        "Claude Conjectures",
+        "Agent 评估"
+      ],
+      "category": "insight",
+      "extra": {
+        "timing": "进行中",
+        "confidence": "中"
+      }
+    },
     {
       "path": "insights/cross/2026-12_gpt-ada-engineering.html",
       "title": "GPT-Ada：给模型一张可以判错的试卷",

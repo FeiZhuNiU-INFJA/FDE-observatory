@@ -6,7 +6,7 @@
 
 ## 视觉标准（最重要）—— 动手前必读
 
-新文章统一按[视觉标准 §0](_assets/DESIGN_STANDARD.md)制作：纯交互场景、中文旁白一键连播、自动过幕不停。旧图文模板仅用于维护已有图文页。
+新文章统一按[视觉标准 §0](_assets/DESIGN_STANDARD.md)制作：背景与事实先讲清，再展开洞悉和判断。连续阅读、就地交互或分幕导览按内容选；中文旁白一键连播。Seedream、Seedance、Blender、Three.js 按表达需要选用，生成插画与原始证据明确区分。
 
 **任何 insight / opensource HTML（或 `_assets/insight.css`）的创建、改写、重构，先读 [`_assets/DESIGN_STANDARD.md`](_assets/DESIGN_STANDARD.md) 并遵循。** 那是视觉标准的单一可信源；本文件只放不变的几条铁律。
 
