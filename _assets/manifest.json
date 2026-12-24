@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T04:32:47.797573+00:00",
+  "generated_at": "2026-12-24T09:26:03.105645+00:00",
   "insights": [
     {
       "path": "insights/cross/2026-12_gpt-ada-engineering.html",
@@ -449,6 +449,24 @@
     }
   ],
   "frontier_deep": [
+    {
+      "path": "frontier/vendors/anthropic/deep_dives/2026-12-24_claude-3d-builds.html",
+      "title": "Claude 3D Builds · 拆开一台显示屏",
+      "date": "2026-12-24",
+      "audience": "cross",
+      "status": "可对外",
+      "tags": [
+        "Anthropic",
+        "CAD",
+        "3D 打印"
+      ],
+      "category": "frontier-deep",
+      "extra": {
+        "vendor": "anthropic",
+        "timing": "已发生",
+        "confidence": "高"
+      }
+    },
     {
       "path": "frontier/vendors/anthropic/deep_dives/2026-12-24_opus-5-6-visual-work.html",
       "title": "Claude Opus 5.6：从读图到改镜头",

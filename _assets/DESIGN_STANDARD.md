@@ -16,6 +16,7 @@
 
 - 每幕回答一个问题。比例用点阵，等待用闸门，耗时用同尺度时间轴；读者改变条件，图和结论一起变。必要的标签、证据边界和出处贴在图旁，不在下方附长文，也不嵌视频代替页面。
 - 中文旁白由读者主动开启，一次播完整篇；切幕不断音，播放中跳幕继续讲。操作图表时暂停，点继续从当前位置接上。
+- **旁白须能独立听懂。** 开头点名要讲的产品或问题，用一句话解释它能帮谁做什么，再引入示例。每幕先说对象和目的，再讲动作与结果。验收时遮住画面听一遍：听众能否说出「在讲什么、为什么举这个例子、最后知道了什么」？
 - **每幕内部也要演。** 为关键旁白短句标出音频切点，写明此刻哪个对象移动、哪项比较出现、揭示哪个结果。动画读取音轨当前播放位置；暂停冻结、跳转重算，减少动态时直接呈现对应状态。只做转场、换字幕或循环装饰不算完成。参考[客服实验阅读页](../readings/2026-12_unhobbling-agent-harnesses.html)。
 - 所有合成语音（含试听、成片和返修）只用[豆包 TTS](../ARK_DOCS/doubao-tts/skill.md)。验收需同时核对实际合成来源和页面播放；豆包不可用时不切换其他引擎。
 - **先给原文选镜头，再画动作。** 每幕写明原文中的对象、前后状态和对应证据（具体图、表格行列或章节）。讲实现就交代谁读谁写、何处保持不变；讲数字就同时说明单位、分母、基线和限制；作者判断不得演成实测。不预设每篇三幕，不按题目关键词挑通用动画。静音检查读者是否能看出差别，再用旁白检查讲到哪一步就演到哪一步。
@@ -220,6 +221,7 @@
 | aubergine-brown | `#70483f` / dark `#d9aa9b` | AWS Reimagine · 从 AI 采用到业务价值（`readings/2026-11_ai-value-operating-model.html`） |
 | moss-ledger | `#53652f` / dark `#b8cd87` | Revolut · 产品能加速，组织怎样跟上？（`readings/2026-11_product-bets-distribution-ai-organization.html`） |
 | plum-pencil | `#795578` / dark `#dbb0d7` | 模型升级后，哪些 Agent 规则该退休？（`readings/2026-12_unhobbling-agent-harnesses.html`） |
+| workshop-bronze | `#88623b` / dark `#dbb687` | Claude 3D Builds · 拆开一台显示屏（`frontier/vendors/anthropic/deep_dives/2026-12-24_claude-3d-builds.html`） |
 
 **禁用页面 accent（它们是语义色，撞了会让 callout/pill 失去含义）：**
 `--warn #b45309` · `--con #dc2626` · `--pro #16a34a` · `--info #2563eb`
