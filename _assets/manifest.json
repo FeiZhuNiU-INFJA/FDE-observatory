@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-24T14:49:04.313686+00:00",
+  "generated_at": "2026-12-25T03:19:45.949831+00:00",
   "insights": [
+    {
+      "path": "insights/tob/2026-12_enterprise-brain.html",
+      "title": "从 ADE 到企业大脑",
+      "date": "2026-12-25",
+      "audience": "tob",
+      "status": "可对外",
+      "tags": [
+        "组织经营",
+        "Agent"
+      ],
+      "category": "insight",
+      "extra": {
+        "timing": "进行中",
+        "confidence": "中"
+      }
+    },
     {
       "path": "insights/cross/2026-12_next-experiment.html",
       "title": "下一次实验，值得花在哪里？",

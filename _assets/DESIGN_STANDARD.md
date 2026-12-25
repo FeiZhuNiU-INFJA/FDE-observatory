@@ -227,6 +227,7 @@
 | plum-pencil | `#795578` / dark `#dbb0d7` | 模型升级后，哪些 Agent 规则该退休？（`readings/2026-12_unhobbling-agent-harnesses.html`） |
 | workshop-bronze | `#88623b` / dark `#dbb687` | Claude 3D Builds · 拆开一台显示屏（`frontier/vendors/anthropic/deep_dives/2026-12-24_claude-3d-builds.html`） |
 | drawing-steel | `#335b70` / dark `#95c5d8` | 已经有 Blender，什么时候还值得用 Sculta？（`opensource-analysis/2026-12_sculta-verifiable-geometry.html`） |
+| norstar-violet | `#6151a3` / dark `#c4b6ff` | 从 ADE 到企业大脑（`insights/tob/2026-12_enterprise-brain.html`）：可点选的三层职责图、并行证据轨与双目标预算推演 |
 
 **禁用页面 accent（它们是语义色，撞了会让 callout/pill 失去含义）：**
 `--warn #b45309` · `--con #dc2626` · `--pro #16a34a` · `--info #2563eb`

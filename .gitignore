@@ -23,6 +23,7 @@ media/
 !/_assets/media/spoken/
 /_assets/media/spoken/*
 !/_assets/media/spoken/*.mp3
+!/_assets/media/spoken/norstar-fieldnotes/
 docs/
 *.m4a
 *.m4s
