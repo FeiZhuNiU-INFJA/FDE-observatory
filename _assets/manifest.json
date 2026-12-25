@@ -1,15 +1,16 @@
 {
-  "generated_at": "2026-12-25T03:19:45.949831+00:00",
+  "generated_at": "2026-12-25T04:56:00.517318+00:00",
   "insights": [
     {
       "path": "insights/tob/2026-12_enterprise-brain.html",
-      "title": "从 ADE 到企业大脑",
+      "title": "从 Orca 看 ADE：企业能借走什么？",
       "date": "2026-12-25",
       "audience": "tob",
       "status": "可对外",
       "tags": [
-        "组织经营",
-        "Agent"
+        "ADE",
+        "Orca",
+        "组织经营"
       ],
       "category": "insight",
       "extra": {
